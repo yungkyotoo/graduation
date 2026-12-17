@@ -1,0 +1,81 @@
+
+==========================================================================
+STEP 1: AGE AS A CONFOUNDING VARIABLE
+==========================================================================
+                   mean   std  count
+relationship                        
+In a relationship  22.3   2.6     88
+Married            38.6  10.5    101
+Single             22.3   4.9    284
+
+Spearman r(age, attention_difficulty) = -0.190 (p = 3.322e-05)
+Spearman r(age, daily_hours)          = -0.284 (p = 3.262e-10)
+
+==========================================================================
+STEP 2: ANCOVA WITH AGE, DURATION, GENDER, AND OCCUPATION
+==========================================================================
+
+attention_difficulty:
+  Unadjusted               : F=17.20, p=6.193e-08, partial eta2=0.068
+  + Age, hours, gender     : F=0.07, p=0.9303, partial eta2=0.000
+  + Occupation status      : F=0.09, p=0.9129, partial eta2=0.000
+
+attention_pure:
+  Unadjusted               : F=15.21, p=3.975e-07, partial eta2=0.061
+  + Age, hours, gender     : F=0.12, p=0.8827, partial eta2=0.001
+  + Occupation status      : F=0.21, p=0.814, partial eta2=0.001
+
+sleep_issues:
+  Unadjusted               : F=10.70, p=2.861e-05, partial eta2=0.044
+  + Age, hours, gender     : F=1.74, p=0.1774, partial eta2=0.007
+  + Occupation status      : F=1.41, p=0.2463, partial eta2=0.006
+
+depressed:
+  Unadjusted               : F=28.15, p=2.826e-12, partial eta2=0.107
+  + Age, hours, gender     : F=2.06, p=0.1288, partial eta2=0.009
+  + Occupation status      : F=1.67, p=0.1892, partial eta2=0.007
+
+==========================================================================
+STEP 3: CONSTRUCT PURITY CHECK - PURE GENERAL ATTENTION (Q12 + Q14)
+==========================================================================
+H1 (Pure attention ~ daily_hours): B = 0.168, p = 1.128e-07, R2 = 0.149
+H6 (Pure attention ~ short_form_count | daily_hours): B = 0.149, p = 0.00771
+
+==========================================================================
+STEP 4: SUBGROUP & RESPONSE CONSISTENCY CHECKS
+==========================================================================
+Ages 18-35 subgroup                (N=391): B = 0.162 (p = 6.718e-07), R2 = 0.070
+University students only           (N=290): B = 0.137 (p = 0.0004182), R2 = 0.055
+Verified SM users (Q6 == 'Yes')    (N=471): B = 0.181 (p = 1.14e-09), R2 = 0.177
+
+==========================================================================
+STEP 5: SINGLE-MEDIATOR BOOTSTRAP MODELS (Q9 vs Q11)
+==========================================================================
+
+Purposeless Scrolling (Q9):
+  a = 0.225 (p=9.706e-15) | b = 0.326 (p=9.347e-13) | c' = 0.115 (p=0.0001591)
+  Indirect effect = 0.073, 95% CI [0.048, 0.103]
+
+Restlessness When Offline (Q11):
+  a = 0.267 (p=1.428e-15) | b = 0.436 (p=3.475e-36) | c' = 0.072 (p=0.009093)
+  Indirect effect = 0.116, 95% CI [0.084, 0.150]
+
+==========================================================================
+STEP 6: ORDINAL LOGISTIC REGRESSION & CATEGORICAL DURATION
+==========================================================================
+Difficulty Concentrating (Q14)    : B=0.243 (p=4.897e-06) | OR = 1.28 [1.15, 1.42]
+Easily Distracted (Q12)           : B=0.281 (p=1.986e-07) | OR = 1.32 [1.19, 1.47]
+Distracted by Social Media (Q10)  : B=0.347 (p=1.829e-10) | OR = 1.42 [1.27, 1.57]
+
+Categorical Duration Model (Reference: Less than an Hour):
+  Between 1 and 2 hours   : B = +0.794 (p = 0.0001648)
+  Between 2 and 3 hours   : B = +1.186 (p = 1.221e-08)
+  Between 3 and 4 hours   : B = +1.352 (p = 4.714e-10)
+  Between 4 and 5 hours   : B = +1.474 (p = 1.181e-10)
+  More than 5 hours       : B = +1.545 (p = 8.658e-13)
+
+==========================================================================
+STEP 7: DIGITAL INTERPERSONAL METRICS (Q15 Comparison, Q17 Validation)
+==========================================================================
+Social Comparison (Q15)     : r(att)=0.34 (p=2.16e-14), r(dep)=0.40 (p=1.94e-19) | Relationship ANCOVA F=1.16, p=0.313
+Validation Seeking (Q17)    : r(att)=0.25 (p=3.66e-08), r(dep)=0.26 (p=5.32e-09) | Relationship ANCOVA F=1.15, p=0.317

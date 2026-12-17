@@ -1,0 +1,9 @@
+platform,users_n,B_adjusted,CI_low,CI_high,p
+Reddit,126,-0.085,-0.306,0.137,0.4542
+Twitter / X,128,-0.072,-0.269,0.124,0.4688
+YouTube,405,-0.067,-0.332,0.198,0.6184
+Discord,196,-0.053,-0.257,0.151,0.6089
+Snapchat,178,0.157,-0.045,0.359,0.1267
+Facebook,401,0.239,-0.026,0.504,0.0777
+Instagram (visual / Reels feed),353,0.269,0.033,0.505,0.0252
+TikTok (short-form video feed),93,0.299,0.08,0.518,0.0074

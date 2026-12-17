@@ -1,0 +1,145 @@
+==========================================================================
+1. DATASET AND SAMPLE FLOW
+==========================================================================
+Collection period: 2022-04-18 to 2022-11-12
+Raw N = 481 | Divorced excluded = 7 | Age outlier (91) excluded = 1 | Missing = 0 -> Final N = 473
+
+Relationship Status:
+relationship
+Single               284
+Married              101
+In a relationship     88
+
+Occupation Status:
+occupation
+University Student    290
+Salaried Worker       126
+School Student         49
+Retired                 8
+
+Age: Mean = 25.7, SD = 9.1, Range = 13-65
+Gender:
+gender
+Female    261
+Male      206
+Other       6
+
+==========================================================================
+2. INTERNAL CONSISTENCY (Cronbach's Alpha)
+==========================================================================
+Attention Difficulty (Q10, Q12, Q14 - 3 items): 0.808
+Pure Domain-General Attention (Q12, Q14 - 2 items): 0.787
+Compulsive Use (Q9, Q11 - 2 items): 0.526
+Negative Mood Composite (Q13, Q18, Q19 - 3 items): 0.747
+
+==========================================================================
+3. DESCRIPTIVE STATISTICS
+==========================================================================
+                      mean   std  min  max
+daily_hours           3.55  1.74  0.5  6.0
+compulsive_use        3.07  0.97  1.0  5.0
+attention_difficulty  3.31  1.09  1.0  5.0
+sleep_issues          3.20  1.46  1.0  5.0
+depressed             3.26  1.31  1.0  5.0
+worries               3.56  1.28  1.0  5.0
+short_form_count      1.32  0.97  0.0  3.0
+
+SPEARMAN CORRELATION MATRIX
+                      daily_hours  compulsive_use  attention_difficulty  sleep_issues  depressed  worries  short_form_count
+daily_hours                  1.00            0.46                  0.37          0.16       0.31     0.30              0.30
+compulsive_use               0.46            1.00                  0.61          0.24       0.37     0.34              0.21
+attention_difficulty         0.37            0.61                  1.00          0.33       0.47     0.49              0.27
+sleep_issues                 0.16            0.24                  0.33          1.00       0.36     0.31              0.16
+depressed                    0.31            0.37                  0.47          0.36       1.00     0.58              0.24
+worries                      0.30            0.34                  0.49          0.31       0.58     1.00              0.26
+short_form_count             0.30            0.21                  0.27          0.16       0.24     0.26              1.00
+
+==========================================================================
+4. H1 - OLS: attention_difficulty ~ daily_hours + age + gender + relationship (HC3)
+==========================================================================
+========================================================================================================
+                                           coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------------
+Intercept                                3.2438      0.227     14.315      0.000       2.800       3.688
+C(gender)[T.Male]                        0.0062      0.099      0.062      0.950      -0.187       0.199
+C(gender)[T.Other]                      -0.0827      0.273     -0.303      0.762      -0.617       0.452
+C(relationship)[T.In a relationship]    -0.0231      0.125     -0.184      0.854      -0.269       0.222
+C(relationship)[T.Married]              -0.0602      0.169     -0.356      0.722      -0.392       0.272
+daily_hours                              0.1886      0.030      6.321      0.000       0.130       0.247
+age                                     -0.0227      0.007     -3.085      0.002      -0.037      -0.008
+========================================================================================================
+R2 = 0.180 | Adj R2 = 0.169 | Standardized beta(daily_hours) = 0.302
+Multicollinearity Check (VIF): {'daily_hours': 1.46, 'purposeless': 1.27, 'restless': 1.26, 'age': 2.33, 'gender_Male': 1.09, 'gender_Other': 1.02, 'relationship_In a relationship': 1.08, 'relationship_Married': 2.31}
+
+==========================================================================
+5. H2 - MEDIATION ANALYSIS (5,000 Bootstrap, age+gender+relationship controlled)
+==========================================================================
+[Composite Compulsive Use]
+  Path a (hours -> compulsive): B=0.246 (p=8.66e-24)
+  Path b (compulsive -> attention | hours): B=0.623 (p=1.69e-42)
+  Direct effect c': B=0.036 (p=0.1996)
+  Indirect effect a*b = 0.153, 95% CI [0.117, 0.190]
+
+[Parallel Mediation: Purposeless Scrolling (Q9) + Restlessness (Q11)]
+  Purposeless unique indirect effect : 0.048, 95% CI [0.027, 0.073]
+  Restlessness unique indirect effect: 0.104, 95% CI [0.074, 0.137]
+  Parallel direct effect (c')        : B=0.037 (p=0.1780)
+
+==========================================================================
+6. H3 - ATTENTION DIFFICULTY AND SLEEP / MOOD OUTCOMES (HC3)
+==========================================================================
+Sleep Issues (Q20)                        : B = 0.408 | Std beta = 0.304 | p = 4.008e-10 | R2 = 0.146
+Depressive Mood (Q18)                     : B = 0.481 | Std beta = 0.399 | p = 3.099e-21 | R2 = 0.306
+Negative Mood Composite (Q13, Q18, Q19)   : B = 0.508 | Std beta = 0.529 | p = 1.637e-40 | R2 = 0.453
+
+==========================================================================
+7. H4 - RELATIONSHIP STATUS DIFFERENCES (Kruskal-Wallis & ANCOVA)
+==========================================================================
+daily_hours           : H=55.20, p=0.0000, raw means={'Single': 3.81, 'In a relationship': 3.98, 'Married': 2.44}
+compulsive_use        : H=14.52, p=0.0007, raw means={'Single': 3.11, 'In a relationship': 3.3, 'Married': 2.76}
+attention_difficulty  : H=29.38, p=0.0000, raw means={'Single': 3.46, 'In a relationship': 3.47, 'Married': 2.77}
+sleep_issues          : H=21.55, p=0.0000, raw means={'Single': 3.4, 'In a relationship': 3.22, 'Married': 2.63}
+depressed             : H=47.70, p=0.0000, raw means={'Single': 3.49, 'In a relationship': 3.45, 'Married': 2.44}
+
+==========================================================================
+8. H5 - MODERATION: daily_hours x relationship
+==========================================================================
+Interaction F-test: F=3.027, p=0.0494
+====================================================================================================================
+                                                       coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------------------------
+Intercept                                            3.2141      0.239     13.430      0.000       2.745       3.683
+C(relationship)[T.In a relationship]                 0.2853      0.319      0.895      0.371      -0.340       0.910
+C(relationship)[T.Married]                          -0.4843      0.290     -1.668      0.095      -1.053       0.085
+C(gender)[T.Male]                                   -0.0072      0.099     -0.073      0.942      -0.202       0.187
+C(gender)[T.Other]                                  -0.0455      0.296     -0.154      0.878      -0.626       0.535
+daily_hours                                          0.1755      0.038      4.667      0.000       0.102       0.249
+daily_hours:C(relationship)[T.In a relationship]    -0.0772      0.076     -1.022      0.307      -0.225       0.071
+daily_hours:C(relationship)[T.Married]               0.1416      0.074      1.922      0.055      -0.003       0.286
+age                                                 -0.0189      0.008     -2.433      0.015      -0.034      -0.004
+====================================================================================================================
+
+==========================================================================
+9. H6 (INFORMATION SYSTEMS DIMENSION) - ALGORITHMIC PLATFORM ARCHITECTURE
+==========================================================================
+TikTok (short-form video feed)     (n= 93): adjusted B = +0.299 [95% CI +0.080, +0.518], p = 0.0074
+Instagram (visual / Reels feed)    (n=353): adjusted B = +0.269 [95% CI +0.033, +0.505], p = 0.0252
+Facebook                           (n=401): adjusted B = +0.239 [95% CI -0.026, +0.504], p = 0.0777
+Snapchat                           (n=178): adjusted B = +0.157 [95% CI -0.045, +0.359], p = 0.1267
+YouTube                            (n=405): adjusted B = -0.067 [95% CI -0.332, +0.198], p = 0.6184
+Discord                            (n=196): adjusted B = -0.053 [95% CI -0.257, +0.151], p = 0.6089
+Twitter / X                        (n=128): adjusted B = -0.072 [95% CI -0.269, +0.124], p = 0.4688
+Reddit                             (n=126): adjusted B = -0.085 [95% CI -0.306, +0.137], p = 0.4542
+
+Short-form visual platform count (TikTok + Instagram + Snapchat, 0–3):
+  Adjusted B = 0.154 (Std beta = 0.138, p = 0.0030)
+
+==========================================================================
+10. MULTIPLE TESTING CORRECTION (Holm-Bonferroni)
+==========================================================================
+H1 (Daily Hours -> Attention)           : raw p = 2.607e-10 | Holm p = 1.304e-09 | SIGNIFICANT
+H3a (Attention -> Sleep Issues)         : raw p = 4.008e-10 | Holm p = 1.603e-09 | SIGNIFICANT
+H3b (Attention -> Depressive Mood)      : raw p = 3.099e-21 | Holm p = 1.859e-20 | SIGNIFICANT
+H4 (Relationship Status ANCOVA)         : raw p = 0.9303 | Holm p = 0.9303 | not significant
+H5 (Hours x Relationship Interaction)   : raw p = 0.04941 | Holm p = 0.09883 | not significant
+H6 (Short-Form Platforms -> Attention)  : raw p = 0.00303 | Holm p = 0.009091 | SIGNIFICANT

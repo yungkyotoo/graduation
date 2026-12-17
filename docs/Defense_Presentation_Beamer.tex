@@ -1,0 +1,242 @@
+% Compilable LaTeX Beamer Source (Overleaf / TeX Live / MiKTeX)
+% Upload this file along with the ./figures/ folder to Overleaf for native PDF export.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usefonttheme{professionalfonts}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+
+\definecolor{OxfordNavy}{HTML}{1A365D}
+\definecolor{ForestEx}{HTML}{1E5631}
+\definecolor{AlertBurgundy}{HTML}{8B1E24}
+\setbeamercolor{structure}{fg=OxfordNavy}
+\setbeamercolor{block title example}{bg=ForestEx,fg=white}
+\setbeamercolor{block title alerted}{bg=AlertBurgundy,fg=white}
+
+\title[Digital Attention \& Platform Architecture]{Social Media Use Intensity, Algorithmic Platform Architecture, Attention Difficulty, and Mood}
+\subtitle{An Econometric, Machine Learning, and Decision-Support Study on Relationship Status}
+\author{[Student Full Name]}
+\institute[Dept. of Information Systems]{Department of Information Systems \\ {[University Name]} \\[4pt] Advisor: {[Advisor Title \& Full Name]}}
+\date{December 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{Motivation \& Theory}
+
+\begin{frame}{Problem Statement \& Research Questions}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Motivation \& Core Gaps}
+        \begin{itemize}
+          \item \textbf{Sustained cognitive control:} Attention difficulty reflects executive filtering and switching costs rather than a fixed ``8-second'' clock (Ophir et al., 2009; Ward et al., 2017).
+          \item \textbf{Platform architecture:} Short-form algorithmic feeds (TikTok, Reels) differ structurally from text/community forums.
+          \item \textbf{Demographic confounding:} Raw comparisons across relationship status risk severe age confounding.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{Research Questions}
+        \begin{enumerate}
+          \item Does compulsive engagement mediate daily duration $\rightarrow$ attention difficulty?
+          \item Do short-form visual feeds predict higher attention risk at equal daily hours?
+          \item Are relationship status differences independent or age-confounded?
+          \item How accurately can leakage-free ML classify high attention risk?
+        \end{enumerate}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Theoretical Framework \& Hypotheses (H1--H6)}
+  \footnotesize
+  \begin{table}
+    \centering
+    \begin{tabular}{lp{7.4cm}l}
+      \toprule
+      \textbf{ID} & \textbf{Hypothesis} & \textbf{Anchor} \\
+      \midrule
+      H1 & Daily usage duration positively predicts attention difficulty. & Ward et al. (2017) \\
+      H2 & Purposeless scrolling \& offline restlessness mediate duration $\rightarrow$ attention. & Przybylski et al. (2013) \\
+      H3 & Attention difficulty predicts sleep disruption and depressive mood. & Keles et al. (2020) \\
+      H4 & Raw relationship status differences are confounded by age \& hours. & Roberts \& David (2016) \\
+      H5 & Relationship status moderates the duration $\rightarrow$ attention slope. & Holm-adjusted test \\
+      H6 & Short-form visual feeds predict higher attention difficulty at equal hours. & Chen et al. (2023) \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\section{Data \& Methods}
+
+\begin{frame}{Dataset, Sample Flow \& Three-Layer Methodology}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Dataset \& Measurement ($N = 473$)}
+        \begin{itemize}
+          \item \textbf{Window:} Apr 18 -- Nov 12, 2022 (pre-ChatGPT baseline).
+          \item \textbf{Filtering:} 481 raw $\rightarrow$ $-7$ divorced, $-1$ outlier (age 91) $\rightarrow$ $N = 473$ (290 university students).
+          \item \textbf{Scales:} Attention Difficulty ($\alpha = .808$); Pure General Attention Q12+Q14 ($\alpha = .787$); Negative Mood ($\alpha = .747$).
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{Analytical Layers}
+        \begin{itemize}
+          \item \textbf{Econometrics:} HC3 OLS, VIF ($\le 2.33$), 5,000-resample parallel bootstrap mediation, ANCOVA, Ordinal Logit, Holm-Bonferroni.
+          \item \textbf{Machine Learning:} Stratified 5-Fold CV (Tier A vs.\ Tier B), Permutation Importance, K-Means ($k=3$).
+          \item \textbf{Software Artifact:} 4-tab Streamlit + Plotly web app.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Econometric Results}
+
+\begin{frame}{H1: Daily Usage Duration and Attention Difficulty}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figures/fig2_usage_vs_attention.png}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{exampleblock}{H1 Supported}
+        \begin{itemize}
+          \item $B = 0.189$, $\beta = 0.302$, $p < .001$, $R^2 = 0.180$.
+          \item \textbf{Pure Attention (Q12+Q14):} $B = 0.168$, $p < .001$.
+          \item \textbf{University Students ($N=290$):} $B = 0.137$, $p < .001$.
+          \item \textbf{Ordinal Logit:} $\text{OR} = 1.28$--$1.42$ ($p < .001$).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{H2 \& H3: Parallel Mediation and Sleep/Mood Outcomes}
+  \scriptsize
+  \begin{table}
+    \centering
+    \begin{tabular}{llccc}
+      \toprule
+      \textbf{Model} & \textbf{Mediator} & \textbf{Indirect ($ab$)} & \textbf{95\% Bootstrap CI} & \textbf{Direct $c'$ ($p$)} \\
+      \midrule
+      Composite & Compulsive Use (Q9, Q11) & 0.153 & {[0.117, 0.190]} & 0.036 (.200) \\
+      Parallel & Purposeless Scrolling (Q9) & 0.048 & {[0.027, 0.073]} & 0.037 (.178) \\
+      Parallel & Restlessness Offline (Q11) & 0.104 & {[0.074, 0.137]} & 0.037 (.178) \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \footnotesize
+  \begin{exampleblock}{H3 Supported: Sleep \& Mood}
+    Attention difficulty strongly predicts \textbf{Sleep Issues} ($\beta = 0.304, R^2 = .146$), \textbf{Depressive Mood} ($\beta = 0.399, R^2 = .306$), and \textbf{Negative Mood Composite} ($\beta = 0.529, R^2 = .453$; all Holm $p < .001$).
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{H4: Relationship Status Differences Are Confounded by Age}
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig4_ancova_raw_vs_adjusted.png}
+  \begin{alertblock}{ANCOVA Confounder Resolution}
+    Married respondents are significantly older ($M = 38.6$ vs.\ $22.3$ yrs). Adjusting for age, usage hours, and gender collapses the group effect from $F = 17.20$ ($p < .001, \eta_p^2 = .068$) to $F = 0.07$ ($p = .930, \eta_p^2 = .000$).
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{H6 (IS Dimension): Algorithmic Platform Architecture}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figures/fig6_platform_architecture.png}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{exampleblock}{Equal Daily Hours Controlled}
+        \begin{itemize}
+          \item \textbf{TikTok:} $B = +0.299$ ($p = .007$)
+          \item \textbf{Instagram:} $B = +0.269$ ($p = .025$)
+          \item \textbf{Short-Form Index:} $B = 0.154$ (Holm $p = .009$)
+          \item \textbf{Reddit, Discord, Twitter, YouTube:} Null effects ($p > .45$).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{ML \& User Profiles}
+
+\begin{frame}{Zero-Leakage Machine Learning Classification (5-Fold CV)}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figures/fig7_ml_roc_curves.png}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Tier A vs.\ Tier B Performance}
+        \begin{itemize}
+          \item Zero attention items in $X$.
+          \item \textbf{Tier A (Observable):} $\text{ROC-AUC} = 0.667$.
+          \item \textbf{Tier B (+ Habits):} $\text{ROC-AUC} = \mathbf{0.805}$ (LR) and $0.793$ (RF; Bal.\ Acc $= 74.5\%$).
+          \item Pure attention target: $\text{AUC} = 0.785$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Explainable AI \& K-Means Behavioral User Profiles}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figures/fig8_ml_feature_importance.png}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{figures/fig9_user_clusters_profile.png}
+    \end{column}
+  \end{columns}
+  \vspace{2pt}
+  \footnotesize \textbf{Convergence:} Offline restlessness (Q11) is the \#1 ML predictor; High-Risk Compulsive Users ($41\%$) show $11\times$ higher TikTok adoption ($34\%$ vs.\ $3\%$).
+\end{frame}
+
+\section{System \& Design}
+
+\begin{frame}{Interactive Decision-Support System \& IS Design Principles}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Streamlit Artifact (\texttt{04\_dashboard\_app.py})}
+        \begin{itemize}
+          \item Live subgroup filtering \& dynamic ANCOVA.
+          \item Ensemble ML personal risk \& percentile gauge.
+          \item Counterfactual ``What-If'' intervention engine.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{Attention-Sensitive UI Guidelines}
+        \begin{enumerate}
+          \item Default notification batching (targets Q11).
+          \item Intentional 15-min session stopping cues (targets Q9).
+          \item One-tap chronological feed toggle.
+          \item Scaffolded reasoning in generative AI tools.
+        \end{enumerate}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Limitations, Generative AI Bridge \& Conclusion}
+  \begin{alertblock}{Limitations \& Future Research}
+    Cross-sectional self-report data cannot prove causality and lack dyadic relationship satisfaction or post-2022 generative AI offloading items (Abbas et al., 2024; Gerlich, 2025). Future longitudinal dyadic work should combine OS telemetry, SART tasks, AI reliance, and Partner Phubbing scales.
+  \end{alertblock}
+  \begin{exampleblock}{Conclusion}
+    Digital attention difficulty is driven less by raw hours or marital status than by offline restlessness, purposeless checking, and short-form algorithmic feed design. \hfill \textbf{Thank You!}
+  \end{exampleblock}
+\end{frame}
+
+\end{document}

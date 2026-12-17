@@ -1,0 +1,72 @@
+
+============================================================================
+1. TARGET VARIABLE & FEATURE TIER SUMMARY
+============================================================================
+Sample size: N = 473
+Primary Target (Attention Difficulty >= 4.0): 167 / 473 (35.3% positive)
+Tier A (Observable Usage & Demographics): 12 features
+Tier B (+ Behavioral & Habitual Indicators): 17 features
+Note: All three attention items (Q10, Q12, Q14) are completely excluded from predictors.
+
+============================================================================
+2. STRATIFIED 5-FOLD CROSS-VALIDATION BENCHMARK
+============================================================================
+
+--- Tier A (Observable Only) ---
+  Logistic Regression   : ROC-AUC = 0.667 (±0.044) | PR-AUC = 0.497 | F1 = 0.543 | Bal.Acc = 0.622
+  Random Forest         : ROC-AUC = 0.658 (±0.026) | PR-AUC = 0.478 | F1 = 0.536 | Bal.Acc = 0.599
+  Gradient Boosting     : ROC-AUC = 0.632 (±0.024) | PR-AUC = 0.433 | F1 = 0.344 | Bal.Acc = 0.544
+
+--- Tier B (Full Behavioral) ---
+  Logistic Regression   : ROC-AUC = 0.805 (±0.032) | PR-AUC = 0.680 | F1 = 0.668 | Bal.Acc = 0.740
+  Random Forest         : ROC-AUC = 0.793 (±0.032) | PR-AUC = 0.652 | F1 = 0.675 | Bal.Acc = 0.745
+  Gradient Boosting     : ROC-AUC = 0.788 (±0.040) | PR-AUC = 0.676 | F1 = 0.587 | Bal.Acc = 0.687
+
+Sensitivity Check (Target = Pure Attention Q12+Q14 >= 4.0, Logistic Regression Tier B): 5-Fold ROC-AUC = 0.785 (±0.028)
+
+============================================================================
+3. EXPLAINABLE AI - OUT-OF-FOLD PERMUTATION FEATURE IMPORTANCE
+============================================================================
+                         label  LR_AUC_drop_mean  RF_AUC_drop_mean
+    Restlessness Offline (Q11)            0.1444            0.0991
+    Purposeless Scrolling (Q9)            0.0193            0.0213
+            Sleep Issues (Q20)            0.0136            0.0164
+       Social Comparison (Q15)            0.0166            0.0094
+    Daily Usage Duration (hrs)            0.0011            0.0081
+                   Age (years)            0.0157            0.0077
+                  Uses YouTube           -0.0001            0.0002
+                Uses Instagram            0.0023            0.0000
+Occupation: University Student           -0.0018           -0.0001
+     Status: In a Relationship           -0.0020           -0.0002
+                   Uses TikTok            0.0028           -0.0005
+                  Gender: Male            0.0029           -0.0006
+               Status: Married            0.0004           -0.0006
+                   Uses Reddit           -0.0016           -0.0007
+          Total Platforms Used            0.0017           -0.0016
+                 Uses Snapchat           -0.0012           -0.0019
+      Validation Seeking (Q17)           -0.0023           -0.0026
+
+============================================================================
+4. K-MEANS BEHAVIORAL USER PROFILING
+============================================================================
+  k = 2: Silhouette = 0.228 | Inertia = 2770.4
+  k = 3: Silhouette = 0.139 | Inertia = 2536.6
+  k = 4: Silhouette = 0.128 | Inertia = 2341.7
+  k = 5: Silhouette = 0.130 | Inertia = 2199.2
+  k = 6: Silhouette = 0.131 | Inertia = 2082.4
+
+Cluster Sizes:
+  Cluster 0 - Regulated / Low-Risk Users: n = 98 (20.7%)
+  Cluster 1 - Moderate Habitual Scrollers: n = 181 (38.3%)
+  Cluster 2 - High-Risk Compulsive Short-Form Users: n = 194 (41.0%)
+
+Cluster Means Across Behavioral & Demographic Dimensions:
+                                                  daily_hours  purposeless  restless  attention_difficulty  comparison  depressed  sleep_issues  short_form_count    age  plat_tiktok  plat_instagram
+cluster_id user_profile                                                                                                                                                                              
+0          Regulated / Low-Risk Users                    2.09         2.59      1.50                  2.01        1.79       1.69          2.08              0.71  32.03         0.03            0.49
+1          Moderate Habitual Scrollers                   3.13         3.48      2.18                  3.11        2.57       3.29          3.19              1.21  25.30         0.13            0.77
+2          High-Risk Compulsive Short-Form Users         4.68         4.11      3.52                  4.16        3.61       4.01          3.78              1.73  22.99         0.34            0.86
+  Cluster separation on daily_hours         : Kruskal-Wallis H = 161.24, p = 9.728e-36
+  Cluster separation on attention_difficulty: Kruskal-Wallis H = 261.35, p = 1.773e-57
+  Cluster separation on age                 : Kruskal-Wallis H = 26.83, p = 1.49e-06
+  Cluster separation on short_form_count    : Kruskal-Wallis H = 73.12, p = 1.325e-16

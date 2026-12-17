@@ -1,0 +1,8 @@
+,daily_hours,compulsive_use,attention_difficulty,sleep_issues,depressed,worries,short_form_count
+daily_hours,1.0,0.46,0.37,0.16,0.31,0.3,0.3
+compulsive_use,0.46,1.0,0.61,0.24,0.37,0.34,0.21
+attention_difficulty,0.37,0.61,1.0,0.33,0.47,0.49,0.27
+sleep_issues,0.16,0.24,0.33,1.0,0.36,0.31,0.16
+depressed,0.31,0.37,0.47,0.36,1.0,0.58,0.24
+worries,0.3,0.34,0.49,0.31,0.58,1.0,0.26
+short_form_count,0.3,0.21,0.27,0.16,0.24,0.26,1.0
